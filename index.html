@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-20">
+      <nav
+        class="mx-auto my-4 w-[80%] bg-blue-900/70 backdrop-blur-md flex justify-between items-center py-5 px-6 md:px-10 rounded-3xl shadow-lg"
+      >
+        <!-- Logo -->
+        <h1 class="text-2xl font-bold text-white">Report</h1>
+
+        <!-- Menu (Desktop Only) -->
+        <ul class="hidden md:flex space-x-8 text-white font-medium">
+          <li class="hover:text-yellow-400 cursor-pointer transition-colors">
+            Home
+          </li>
+          <li class="hover:text-yellow-400 cursor-pointer transition-colors">
+            Pengaduan
+          </li>
+          <li class="hover:text-yellow-400 cursor-pointer transition-colors">
+            Contact
+          </li>
+        </ul>
+
+        <!-- Buttons (Desktop Only) -->
+        <div class="hidden md:flex space-x-4">
+          <button
+            id="login"
+            class="bg-yellow-400 text-blue-900 px-4 py-2 rounded-full font-semibold hover:bg-yellow-300 transition"
+          >
+            Masuk
+          </button>
+          <button
+          id="SignUp"
+            class="border border-white text-white px-4 py-2 rounded-full font-semibold hover:bg-white hover:text-blue-900 transition"
+          >
+            Daftar
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <div class="md:hidden">
+          <button id="menuBtn" class="text-2xl text-white focus:outline-none">
+            ☰
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden rounded-3xl absolute top-full left-0 w-[80%] bg-blue-900/90 backdrop-blur-md text-white flex flex-col items-center space-y-4 py-6 transition-all duration-300 md:hidden mx-[10%]"
+      >
+        <a href="#" class="hover:text-yellow-400">Home</a>
+        <a href="#" class="hover:text-yellow-400">Pengaduan</a>
+        <a href="#" class="hover:text-yellow-400">Contact</a>
+
+        <!-- Tombol Mobile -->
+        <div class="flex flex-col items-center space-y-3 pt-4">
+          <button
+            id="loginMobile"
+            class="login bg-yellow-400 text-blue-900 px-6 py-2 rounded-full font-semibold hover:bg-yellow-300 transition w-32"
+          >
+            Masuk
+          </button>
+          <button
+            class="border border-white text-white px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-blue-900 transition w-32"
+          >
+            Daftar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 🌄 Hero Section -->
+    <section class="relative w-full h-[100vh] overflow-hidden">
+      <img
+        src="assets/abbe-sublett-nxZDMUQhN4o-unsplash.jpg"
+        alt="Hero Image"
+        class="w-full h-full object-cover brightness-90"
+      />
+
+      <!-- Overlay -->
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-black/70 via-blue-900/60 to-blue-900/80"
+      ></div>
+
+      <!-- Hero Content -->
+      <div
+        class="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-6"
+      >
+        <h1
+          class="text-4xl md:text-6xl font-extrabold mb-5 drop-shadow-lg animate-fadeInUp"
+        >
+          Layanan Aspirasi & Pengaduan Online
+        </h1>
+        <p
+          class="text-lg md:text-2xl text-gray-200 max-w-2xl mb-10 leading-relaxed animate-fadeInUp delay-200"
+        >
+          Sampaikan laporan Anda kepada pihak berwenang untuk penanganan yang
+          cepat, transparan, dan akuntabel.
+        </p>
+        <button
+          class="bg-yellow-400 text-blue-900 font-semibold px-8 py-3 rounded-full text-lg hover:bg-yellow-300 transition-all shadow-lg animate-bounce"
+        >
+          <i class="bi-megaphone-fill me-2"></i> LAPOR SEKARANG
+        </button>
+      </div>
+    </section>
+
+    <!-- 📊 Tracking Section -->
+    <section class="bg-gray-50 py-20 text-center text-blue-900">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-6">
+          Statistik Laporan
+        </h2>
+        <hr class="w-20 border-yellow-400 mx-auto mb-12" />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div
+            class="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition transform hover:-translate-y-1"
+          >
+            <h3
+              class="counter text-5xl font-extrabold text-blue-700 mb-2"
+              data-target="1205"
+            >
+              0
+            </h3>
+            <p class="text-gray-600 text-lg">Laporan Masuk</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition transform hover:-translate-y-1"
+          >
+            <h3
+              class="counter text-5xl font-extrabold text-yellow-500 mb-2"
+              data-target="115"
+            >
+              0
+            </h3>
+            <p class="text-gray-600 text-lg">Dalam Proses</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition transform hover:-translate-y-1"
+          >
+            <h3
+              class="counter text-5xl font-extrabold text-green-500 mb-2"
+              data-target="1090"
+            >
+              0
+            </h3>
+            <p class="text-gray-600 text-lg">Selesai</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔄 Alur Pelaporan -->
+    <section id="alur" class="bg-white py-20 text-center">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-blue-900 mb-4">
+          Alur Pelaporan
+        </h2>
+        <p class="text-gray-600 mb-12">
+          Ikuti 4 langkah mudah untuk mengirimkan laporan Anda.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+          <div
+            class="bg-blue-50 p-6 rounded-2xl shadow hover:shadow-md transition"
+          >
+            <div class="text-yellow-400 text-5xl font-extrabold mb-4">1</div>
+            <h3 class="text-xl font-semibold mb-2 text-blue-900">
+              Tulis Laporan
+            </h3>
+            <p class="text-gray-600">
+              Sampaikan laporan Anda dengan jelas dan detail agar mudah
+              diproses.
+            </p>
+          </div>
+          <div
+            class="bg-blue-50 p-6 rounded-2xl shadow hover:shadow-md transition"
+          >
+            <div class="text-yellow-400 text-5xl font-extrabold mb-4">2</div>
+            <h3 class="text-xl font-semibold mb-2 text-blue-900">Verifikasi</h3>
+            <p class="text-gray-600">
+              Petugas akan memverifikasi laporan sebelum diproses.
+            </p>
+          </div>
+          <div
+            class="bg-blue-50 p-6 rounded-2xl shadow hover:shadow-md transition"
+          >
+            <div class="text-yellow-400 text-5xl font-extrabold mb-4">3</div>
+            <h3 class="text-xl font-semibold mb-2 text-blue-900">
+              Tindak Lanjut
+            </h3>
+            <p class="text-gray-600">
+              Instansi berwenang menindaklanjuti laporan Anda secara
+              profesional.
+            </p>
+          </div>
+          <div
+            class="bg-blue-50 p-6 rounded-2xl shadow hover:shadow-md transition"
+          >
+            <div class="text-yellow-400 text-5xl font-extrabold mb-4">4</div>
+            <h3 class="text-xl font-semibold mb-2 text-blue-900">
+              Laporan Selesai
+            </h3>
+            <p class="text-gray-600">
+              Anda akan mendapat notifikasi ketika laporan selesai ditangani.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 💬 CTA Section -->
+    <section class="bg-blue-900 text-white text-center py-20">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">
+          Siap Berkontribusi?
+        </h2>
+        <p class="text-gray-300 mb-10">
+          Ayo bantu wujudkan transparansi dan akuntabilitas publik melalui
+          partisipasi Anda.
+        </p>
+        <button
+          class="bg-yellow-400 text-blue-900 px-8 py-3 rounded-full font-semibold text-lg hover:bg-yellow-300 transition-all shadow-md"
+        >
+          <i class="bi-pencil-square me-2"></i>Buat Laporan Sekarang
+        </button>
+      </div>
+    </section>
+
+    <!-- ⚙️ Footer -->
+    <footer class="bg-gray-900 text-white text-center py-8">
+      <div class="max-w-6xl mx-auto px-6">
+        <p class="text-sm text-gray-400">
+          &copy; 2025 E-Report. Semua hak dilindungi.
+        </p>
+        <p class="text-xs text-gray-500 mt-1">
+          Dibuat dengan ❤️ untuk pelayanan publik yang lebih baik.
+        </p>
+      </div>
+
+      <!-- Overlay & Popup -->
+      <div
+        id="cardNya"
+        class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+      >
+        <div class="bg-white rounded-lg shadow-lg w-[30%] p-6 relative">
+          <!-- Tombol Close -->
+          <button
+            id="close"
+            class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-xl font-bold"
+          >
+            &times;
+          </button>
+
+          <h2 class="text-2xl font-bold text-center mb-4 text-black">Login</h2>
+
+          <form id="loginForm" action="#" method="POST">
+            <div class="mb-4">
+              <label
+                for="username"
+                class="block text-md font-medium mb-1 text-black text-left"
+              >
+                Username
+              </label>
+              <input
+                required
+                type="text"
+                id="username"
+                name="username"
+                class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none text-black"
+                placeholder="Masukkan username : admin"
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="password"
+                class="block text-md font-medium mb-1 text-black text-left"
+              >
+                Password
+              </label>
+              <input
+                required
+                type="password"
+                id="password"
+                name="password"
+                class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none text-black"
+                placeholder="Masukkan password : 1234"
+                autocomplete="current-password"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition"
+            >
+              Masuk
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div
+        id="cardNya2"
+        class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+      >
+        <div class="bg-white rounded-lg shadow-lg w-[30%] p-6 relative">
+          <!-- Tombol Close -->
+          <button
+            id="close2"
+            class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-xl font-bold"
+          >
+            &times;
+          </button>
+
+          <h2 class="text-2xl font-bold text-center mb-4 text-black">SignUp</h2>
+
+          <form id="loginForm" action="#" method="POST">
+            <div class="mb-4">
+              <label
+                for="username"
+                class="block text-md font-medium mb-1 text-black text-left"
+              >
+                Username
+              </label>
+              <input
+                required
+                type="text"
+                id="username"
+                name="username"
+                class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none text-black"
+                placeholder="Masukkan username : admin"
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="password"
+                class="block text-md font-medium mb-1 text-black text-left"
+              >
+                Password
+              </label>
+              <input
+                required
+                type="password"
+                id="password"
+                name="password"
+                class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none text-black"
+                placeholder="Masukkan password : 1234"
+                autocomplete="current-password"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition"
+            >
+              Daftar
+            </button>
+          </form>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
